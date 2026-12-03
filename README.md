@@ -1,6 +1,6 @@
 # God
 
-Formal models of three philosophical arguments about God, each written in
+Formal models of four philosophical accounts of God, each written in
 Lean 4 (proofs) and TLA+ (specifications and model checking).
 
 ```
@@ -19,15 +19,23 @@ God/
 │   └── tla/
 │       ├── Deus.tla           One substance, deterministic Next, parallel attributes (IIP7)
 │       └── Hombre.tla         Felt freedom as hidden state (IIP35); INSTANCEs Deus
-└── descartes/                 Descartes, Meditations III and V
-    ├── README.md              Contents and expected TLC results per config
+├── descartes/                 Descartes, Meditations III and V
+│   ├── README.md              Contents and expected TLC results per config
+│   ├── lean/
+│   │   └── Descartes.lean     Ontological and trademark arguments, models, countermodels for the objections
+│   └── tla/
+│       ├── Ontological.tla    Med. V over every interpretation on a finite domain
+│       ├── Trademark.tla      Med. III over every assignment of degrees of reality
+│       ├── Meditations.tla    Order of reasons as a state machine; reproduces the Cartesian Circle
+│       └── *.cfg              TLC configs (see descartes/README.md)
+└── epicurus/                  Epicurus: immortal, blessed, and not to be feared
+    ├── README.md              Contents and expected TLC results
     ├── lean/
-    │   └── Descartes.lean     Ontological and trademark arguments, models, countermodels for the objections
+    │   └── Epicurus.lean      Derives tranquillity, non-providence, "not to be feared"; two models
     └── tla/
-        ├── Ontological.tla    Med. V over every interpretation on a finite domain
-        ├── Trademark.tla      Med. III over every assignment of degrees of reality
-        ├── Meditations.tla    Order of reasons as a state machine; reproduces the Cartesian Circle
-        └── *.cfg              TLC configs (see descartes/README.md)
+        ├── Epicurus.tla       Constant module; Axioms => Conclusions as a TLAPS THEOREM
+        ├── MC.tla             TLC harness over every interpretation (2 beings, 1 instant)
+        └── MC.cfg
 ```
 
 ## Checking
@@ -38,6 +46,7 @@ Lean (core only, no Mathlib):
 lean godel/lean/Godel.lean
 lean spinoza/lean/Spinoza.lean
 lean descartes/lean/Descartes.lean
+lean epicurus/lean/Epicurus.lean
 ```
 
 TLA+, Gödel (run from `godel/tla/`):
@@ -59,3 +68,9 @@ java -cp tla2tools.jar tlc2.TLC -config Ontological.cfg Ontological.tla
 
 Some configs are expected to fail; `descartes/README.md` lists the expected
 result for each one.
+
+TLA+, Epicurus (run from `epicurus/tla/`):
+
+```
+java -cp tla2tools.jar tlc2.TLC -config MC.cfg MC.tla
+```
