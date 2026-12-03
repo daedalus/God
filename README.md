@@ -1,6 +1,6 @@
 # God
 
-Formal models of four philosophical accounts of God, each written in
+Formal models of five accounts of God, or of its absence, each written in
 Lean 4 (proofs) and TLA+ (specifications and model checking).
 
 ```
@@ -28,14 +28,21 @@ God/
 │       ├── Trademark.tla      Med. III over every assignment of degrees of reality
 │       ├── Meditations.tla    Order of reasons as a state machine; reproduces the Cartesian Circle
 │       └── *.cfg              TLC configs (see descartes/README.md)
-└── epicurus/                  Epicurus: immortal, blessed, and not to be feared
+├── epicurus/                  Epicurus: immortal, blessed, and not to be feared
+│   ├── README.md              Contents and expected TLC results
+│   ├── lean/
+│   │   └── Epicurus.lean      Derives tranquillity, non-providence, "not to be feared"; two models
+│   └── tla/
+│       ├── Epicurus.tla       Constant module; Axioms => Conclusions as a TLAPS THEOREM
+│       ├── MC.tla             TLC harness over every interpretation (2 beings, 1 instant)
+│       └── MC.cfg
+└── buddhism/                  Buddhism: no creator; dependent origination
     ├── README.md              Contents and expected TLC results
     ├── lean/
-    │   └── Epicurus.lean      Derives tranquillity, non-providence, "not to be feared"; two models
+    │   └── NoCreator.lean     Nirvana is the only unconditioned element and conditions nothing, so no creator
     └── tla/
-        ├── Epicurus.tla       Constant module; Axioms => Conclusions as a TLAPS THEOREM
-        ├── MC.tla             TLC harness over every interpretation (2 beings, 1 instant)
-        └── MC.cfg
+        ├── Paticcasamuppada.tla  The 12 links as a cycle with no god variable; Liberation => Nibbana
+        └── *.cfg              TLC configs: Liberation (holds), Samsara (fails)
 ```
 
 ## Checking
@@ -47,6 +54,7 @@ lean godel/lean/Godel.lean
 lean spinoza/lean/Spinoza.lean
 lean descartes/lean/Descartes.lean
 lean epicurus/lean/Epicurus.lean
+lean buddhism/lean/NoCreator.lean
 ```
 
 TLA+, Gödel (run from `godel/tla/`):
@@ -74,3 +82,12 @@ TLA+, Epicurus (run from `epicurus/tla/`):
 ```
 java -cp tla2tools.jar tlc2.TLC -config MC.cfg MC.tla
 ```
+
+TLA+, Buddhism (run from `buddhism/tla/`):
+
+```
+java -cp tla2tools.jar tlc2.TLC -config Liberation.cfg Paticcasamuppada.tla
+java -cp tla2tools.jar tlc2.TLC -config Samsara.cfg Paticcasamuppada.tla
+```
+
+`Samsara.cfg` is expected to fail; see `buddhism/README.md`.
