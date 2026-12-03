@@ -175,11 +175,30 @@ def model : MeditationIII where
   causal_adequacy  := fun _ => True.intro
 
 /-- **Gassendi / Hobbes.** Without the causal adequacy principle, I could be the author
-of my idea of the infinite (for example by negating or amplifying finite ideas). Here,
-every premise except adequacy holds, the idea's cause is me, and nothing is God. -/
-def formalG : Bool → Reality := fun _ => .finite 1
+of my idea of the infinite (for example by negating or amplifying finite ideas).
+Countermodel: a world whose only thing is me. My idea of God has infinite objective
+reality and I am its cause. Every premise of `MeditationIII` except `causal_adequacy`
+holds; adequacy fails, and nothing is God. -/
+namespace Gassendi
 
-example : (∃ n, formalG false = .finite n) ∧ ¬ ∃ g, formalG g = .infinite :=
-  ⟨⟨1, rfl⟩, fun ⟨_, h⟩ => nomatch (show Reality.finite 1 = .infinite from h)⟩
+abbrev Thing := Unit                    -- only me
+abbrev Idea  := Unit                    -- only the idea of God
+def formal    : Thing → Reality := fun _ => .finite 1
+def objective : Idea → Reality  := fun _ => .infinite
+def cause     : Idea → Thing    := fun _ => ()
+def me        : Thing := ()
+def ideaOfGod : Idea  := ()
+
+example :
+    (∃ n, formal me = .finite n)                       -- i_am_finite
+    ∧ objective ideaOfGod = .infinite                  -- idea_is_infinite
+    ∧ cause ideaOfGod = me                             -- I made the idea
+    ∧ ¬ (∀ i, objective i ≤ formal (cause i))          -- adequacy fails
+    ∧ ¬ ∃ g, formal g = .infinite :=                   -- nothing is God
+  ⟨⟨1, rfl⟩, rfl, rfl,
+   fun h => False.elim (h ideaOfGod),
+   fun ⟨_, h⟩ => nomatch (show Reality.finite 1 = .infinite from h)⟩
+
+end Gassendi
 
 end Descartes
