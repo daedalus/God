@@ -1,6 +1,6 @@
 # God
 
-Formal models of two philosophical arguments about God, each written in
+Formal models of three philosophical arguments about God, each written in
 Lean 4 (proofs) and TLA+ (specifications and model checking).
 
 ```
@@ -13,12 +13,21 @@ God/
 │       ├── Ontological.tla    Finite Kripke-model spec
 │       ├── check.py           Brute-force Python cross-check
 │       └── models/            TLC configs (*.cfg)
-└── spinoza/                   Spinoza, Ethics Part I: Deus sive Natura
+├── spinoza/                   Spinoza, Ethics Part I: Deus sive Natura
+│   ├── lean/
+│   │   └── Spinoza.lean       Proves P14, P15, P18 and monism from the axioms, plus a model
+│   └── tla/
+│       ├── Deus.tla           One substance, deterministic Next, parallel attributes (IIP7)
+│       └── Hombre.tla         Felt freedom as hidden state (IIP35); INSTANCEs Deus
+└── descartes/                 Descartes, Meditations III and V
+    ├── README.md              Contents and expected TLC results per config
     ├── lean/
-    │   └── Spinoza.lean       Proves P14, P15, P18 and monism from the axioms, plus a model
+    │   └── Descartes.lean     Ontological and trademark arguments, models, countermodels for the objections
     └── tla/
-        ├── Deus.tla           One substance, deterministic Next, parallel attributes (IIP7)
-        └── Hombre.tla         Felt freedom as hidden state (IIP35); INSTANCEs Deus
+        ├── Ontological.tla    Med. V over every interpretation on a finite domain
+        ├── Trademark.tla      Med. III over every assignment of degrees of reality
+        ├── Meditations.tla    Order of reasons as a state machine; reproduces the Cartesian Circle
+        └── *.cfg              TLC configs (see descartes/README.md)
 ```
 
 ## Checking
@@ -28,6 +37,7 @@ Lean (core only, no Mathlib):
 ```
 lean godel/lean/Godel.lean
 lean spinoza/lean/Spinoza.lean
+lean descartes/lean/Descartes.lean
 ```
 
 TLA+, Gödel (run from `godel/tla/`):
@@ -40,3 +50,12 @@ python3 check.py
 TLA+, Spinoza: `Deus.tla` and `Hombre.tla` state their results as `THEOREM`s.
 They are meant for TLAPS, not TLC, because their constants (`State`, `F`, …)
 are uninterpreted. `Hombre.tla` must stay in the same folder as `Deus.tla`.
+
+TLA+, Descartes (run from `descartes/tla/`):
+
+```
+java -cp tla2tools.jar tlc2.TLC -config Ontological.cfg Ontological.tla
+```
+
+Some configs are expected to fail; `descartes/README.md` lists the expected
+result for each one.
