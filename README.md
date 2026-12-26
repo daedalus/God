@@ -1,5 +1,7 @@
 # God
 
+I, Darío Clavijo can only take credit for prompting several LLMs to make this piece of work.
+
 Formal models of five accounts of God, or of its absence, each written in
 Lean 4 (proofs) and TLA+ (specifications and model checking).
 
